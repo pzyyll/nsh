@@ -184,6 +184,9 @@ pub enum JsEvent {
         key: super::SharedString,
         /// The value to render.
         value: std::rc::Rc<dyn super::RenderValue>,
+        /// Whether JS's holder should be a `Tag::Text` inline span (`true`)
+        /// rather than a `Tag::View` container (`false`).
+        inline: bool,
         /// The function to render with instead of the prop's, which the
         /// component holds itself: JS calls it once for the key, with
         /// props reading the latest value, and a later `Render` of the key
